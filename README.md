@@ -30,7 +30,7 @@ Tested target: Intel NUC with Debian 13 and the Xfce desktop, user `signage`, ho
 1. Open a terminal on the box (or SSH in) and get the code:
    ```
    sudo apt install -y git
-   git clone https://github.com/OWNER/sni-signage.git
+   git clone https://github.com/rolandpg-maker/sni-signage.git
    cd sni-signage
    ```
 2. Run the installer. It asks for your login password once, then for a new admin password:
