@@ -14,7 +14,21 @@ fi
 
 echo "==> Installing system packages (asks for your password)"
 sudo apt-get update
-sudo apt-get install -y nodejs npm chromium curl
+sudo apt-get install -y nodejs npm chromium curl openssh-server
+
+# The player is set up for the Xfce desktop with the LightDM login screen.
+# If Debian was installed with GNOME instead, add Xfce and switch to it.
+if [ ! -x /usr/sbin/lightdm ] || ! dpkg -s xfce4 >/dev/null 2>&1; then
+  echo "==> Adding the Xfce desktop (this takes a few minutes)"
+  echo "lightdm shared/default-x-display-manager select lightdm" | sudo debconf-set-selections
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y task-xfce-desktop lightdm
+fi
+if [ "$(cat /etc/X11/default-display-manager 2>/dev/null)" != "/usr/sbin/lightdm" ]; then
+  echo "==> Switching the login screen to LightDM"
+  echo /usr/sbin/lightdm | sudo tee /etc/X11/default-display-manager >/dev/null
+  sudo systemctl disable gdm3 2>/dev/null || true
+  sudo systemctl enable lightdm --force
+fi
 
 echo "==> Installing app packages"
 cd "$APP_DIR"
@@ -52,6 +66,7 @@ sudo tee /etc/lightdm/lightdm.conf.d/50-sni-autologin.conf >/dev/null <<EOF
 [Seat:*]
 autologin-user=$USER_NAME
 autologin-user-timeout=0
+autologin-session=xfce
 EOF
 
 echo "==> Opening the player full screen after login"
