@@ -63,4 +63,6 @@ To add another volunteer, invite them in the Tailscale admin console, then give 
 | See app logs | `journalctl -u sni-signage -n 50` |
 | Leave full-screen mode | Over SSH: `pkill -f kiosk.sh; pkill chromium` (a reboot brings it back) |
 
+Progress notes and the moving-to-SNI checklist: [docs/PROGRESS.md](docs/PROGRESS.md)
+
 Uploaded files are in `media/` and the playlist is in `data/db.json`. Back these up if you care about them.
