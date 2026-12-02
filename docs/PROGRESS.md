@@ -67,9 +67,19 @@ To install it on the NUC: Ctrl+Alt+T, then
 cd ~/sni-signage && git pull && sudo reboot
 ```
 
-## Ideas for later (Phase 3)
+## Next: Phase 3, after the move to SNI
+
+**Top priority: web page content.** Promote SNI's **Events** and **Volunteer Opportunities** pages on the screen.
+Things to decide when we start:
+- Show the live page as it is, or a screen-friendly version built from it (big text, auto-updating)?
+- Add a **QR code** so passers-by can open the page on their phone.
+- Need: the two page addresses.
+
+Content so far: MP4 animations added and playing well on the TV (2 December 2026).
+
+## Other ideas for later
 
 - Logins for other volunteers
-- Web pages as content (e.g. Claude-made HTML animations)
+- Claude-made HTML animations as content
 - A built-in "Our supporters" slide
 - Date, time or upcoming events on screen
