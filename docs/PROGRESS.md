@@ -48,8 +48,11 @@ Take: the NUC, its power supply, an HDMI cable, a USB keyboard and mouse.
 5. On your phone:
    - With Tailscale: open `http://sni-screen:8080/admin` from anywhere.
    - Without Tailscale (on the SNI WiFi only): `http://<new IP address>:8080/admin`.
-6. Set the TV's on/off timer (e.g. on 8:55, off 17:05) and turn the TV's own sleep/eco "auto power off" OFF, so it doesn't switch itself off during the day.
-7. Ask whoever runs the SNI WiFi whether devices on it can talk to each other. Some guest WiFi blocks this, which stops the IP address method but not Tailscale.
+6. If the picture's edges are cut off on the Sony, open the TV's picture/screen settings and set
+   **Wide mode** to **Full** and **Display area** (or "Auto display area") to **Full pixel**.
+   Also set the TV's input to the NUC's HDMI port so it starts there.
+7. Set the TV's on/off timer (e.g. on 8:55, off 17:05) and turn the TV's own sleep/eco "auto power off" OFF, so it doesn't switch itself off during the day.
+8. Ask whoever runs the SNI WiFi whether devices on it can talk to each other. Some guest WiFi blocks this, which stops the IP address method but not Tailscale.
 
 ## Next things to build (Phase 2)
 
