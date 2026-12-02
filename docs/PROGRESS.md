@@ -31,7 +31,7 @@ Things learned the hard way:
 1. ~~Set up Tailscale~~ Done 2 December 2026.
 2. **Check the BIOS setting** "After Power Failure: Power On", so switching the socket off and on restarts it.
 3. Check how the TV's own on/off timer works.
-4. Check the NUC's clock is UK time (screen hours depend on it): `timedatectl` should say `Europe/London`.
+4. ~~Check the NUC's clock is UK time~~ Done, it's Europe/London. Notes kept for reference: (screen hours depend on it): `timedatectl` should say `Europe/London`.
    If not: `sudo timedatectl set-timezone Europe/London`.
 
 ## Moving checklist (at SNI)
@@ -56,7 +56,7 @@ Take: the NUC, its power supply, an HDMI cable, a USB keyboard and mouse.
 7. Set the TV's on/off timer (e.g. on 8:55, off 17:05) and turn the TV's own sleep/eco "auto power off" OFF, so it doesn't switch itself off during the day.
 8. Ask whoever runs the SNI WiFi whether devices on it can talk to each other. Some guest WiFi blocks this, which stops the IP address method but not Tailscale.
 
-## Phase 2 (built 2 December 2026)
+## Phase 2 (built and installed on the NUC 2 December 2026, Show now tested and working)
 
 - **Screen hours:** e.g. Mon to Fri 9:00 to 17:00, black screen outside those hours. Off until you switch it on in the admin page.
 - **From / Until dates** per item: posters appear and vanish by themselves.
