@@ -75,18 +75,57 @@ app.use('/player', express.static(path.join(PUBLIC_DIR, 'player')));
 app.use('/media', express.static(MEDIA_DIR, { maxAge: '7d' }));
 app.use('/shared', express.static(path.join(PUBLIC_DIR, 'shared')));
 
-app.get('/api/player', (req, res) => {
+// ---------- What should be on screen right now ----------
+// Times and dates use the screen box's own clock (UK time).
+const pad = n => String(n).padStart(2, '0');
+const localDate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const toMinutes = hhmm => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+
+function withinHours(schedule, now) {
+  if (!schedule.enabled) return true;
+  if (!schedule.days.includes(now.getDay())) return false;
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const start = toMinutes(schedule.start), end = toMinutes(schedule.end);
+  return start <= end ? mins >= start && mins < end : mins >= start || mins < end; // allows overnight
+}
+
+function itemLive(item, today) {
+  return item.enabled &&
+    (!item.startDate || item.startDate <= today) &&
+    (!item.endDate || item.endDate >= today);
+}
+
+function currentOverride() {
   const db = store.db();
-  res.json({
-    version: db.version,
-    items: db.items.filter(i => i.enabled).map(i => ({
-      id: i.id, type: i.type, url: '/media/' + i.file, duration: i.duration,
-    })),
-  });
+  const ov = db.override;
+  if (ov && ((ov.until && ov.until <= Date.now()) || !db.items.some(i => i.id === ov.itemId))) {
+    db.override = null; // finished, or its item was deleted
+    store.save();
+  }
+  return db.override;
+}
+
+function screenState(now = new Date()) {
+  const db = store.db();
+  const toPlayer = i => ({ id: i.id, type: i.type, url: '/media/' + i.file, duration: i.duration });
+  const ov = currentOverride();
+  if (ov) {
+    return { mode: 'override', items: [toPlayer(db.items.find(i => i.id === ov.itemId))], until: ov.until };
+  }
+  if (!withinHours(db.settings.schedule, now)) return { mode: 'off', items: [] };
+  const today = localDate(now);
+  return { mode: 'playlist', items: db.items.filter(i => itemLive(i, today)).map(toPlayer), noContent: db.items.length === 0 };
+}
+
+app.get('/api/player', (req, res) => {
+  const state = screenState();
+  // A fingerprint lets the player spot any change, including ones caused by the clock.
+  state.sig = crypto.createHash('sha1').update(JSON.stringify(state)).digest('hex');
+  res.json(state);
 });
 
 app.post('/api/player/status', (req, res) => {
-  nowPlaying = { itemId: req.body.itemId || null, at: Date.now() };
+  nowPlaying = { itemId: req.body.itemId || null, mode: req.body.mode || null, at: Date.now() };
   res.json({ ok: true });
 });
 
@@ -98,12 +137,53 @@ app.use('/api', auth.requireLogin);
 app.get('/api/items', (req, res) => {
   const db = store.db();
   const playerOnline = nowPlaying && Date.now() - nowPlaying.at < 60_000;
+  const now = new Date();
+  const today = localDate(now);
+  const state = screenState(now);
   res.json({
     items: db.items,
+    liveIds: db.items.filter(i => itemLive(i, today)).map(i => i.id),
     settings: db.settings,
+    mode: state.mode,
+    override: currentOverride(),
+    today,
     nowPlaying: playerOnline ? nowPlaying.itemId : null,
     playerOnline: Boolean(playerOnline),
   });
+});
+
+app.put('/api/schedule', (req, res) => {
+  const { enabled, days, start, end } = req.body;
+  const time = /^([01]\d|2[0-3]):[0-5]\d$/;
+  if (typeof enabled !== 'boolean' || !Array.isArray(days) || !time.test(start) || !time.test(end)) {
+    return res.status(400).json({ error: 'Please check the days and times' });
+  }
+  if (start === end) return res.status(400).json({ error: 'Start and end times must be different' });
+  store.db().settings.schedule = {
+    enabled,
+    days: [...new Set(days.filter(d => Number.isInteger(d) && d >= 0 && d <= 6))].sort(),
+    start, end,
+  };
+  store.touch();
+  res.json({ schedule: store.db().settings.schedule });
+});
+
+app.post('/api/override', (req, res) => {
+  const { itemId, minutes } = req.body;
+  if (!store.db().items.some(i => i.id === itemId)) return res.status(404).json({ error: 'Not found' });
+  const mins = Number(minutes);
+  store.db().override = {
+    itemId,
+    until: Number.isFinite(mins) && mins > 0 ? Date.now() + Math.min(mins, 7 * 24 * 60) * 60_000 : null,
+  };
+  store.touch();
+  res.json({ override: store.db().override });
+});
+
+app.delete('/api/override', (req, res) => {
+  store.db().override = null;
+  store.touch();
+  res.json({ ok: true });
 });
 
 app.post('/api/items', upload.array('files', 20), (req, res) => {
@@ -130,6 +210,21 @@ app.patch('/api/items/:id', (req, res) => {
   const item = store.db().items.find(i => i.id === req.params.id);
   if (!item) return res.status(404).json({ error: 'Not found' });
   const { name, duration, enabled } = req.body;
+
+  // Dates are "YYYY-MM-DD", or empty to clear. Check them before changing anything.
+  const dates = { startDate: item.startDate || null, endDate: item.endDate || null };
+  for (const key of ['startDate', 'endDate']) {
+    if (!(key in req.body)) continue;
+    const v = req.body[key];
+    if (v === '' || v === null) dates[key] = null;
+    else if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) dates[key] = v;
+    else return res.status(400).json({ error: 'Dates must look like 2026-12-25' });
+  }
+  if (dates.startDate && dates.endDate && dates.startDate > dates.endDate) {
+    return res.status(400).json({ error: '"From" date is after the "Until" date' });
+  }
+
+  Object.assign(item, dates);
   if (typeof name === 'string' && name.trim()) item.name = name.trim().slice(0, 80);
   if (item.type === 'image' && Number.isFinite(duration)) item.duration = Math.min(Math.max(Math.round(duration), 2), 600);
   if (typeof enabled === 'boolean') item.enabled = enabled;

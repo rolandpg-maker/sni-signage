@@ -1,10 +1,11 @@
 # Progress and to-do list
 
-Last updated: 1 December 2026
+Last updated: 2 December 2026
 
 ## Where we are
 
-Phase 1 is working on the NUC at home: photos uploaded from a tablet show on the screen.
+Phase 1 is working on the NUC at home: photos uploaded from a phone show on the screen.
+Tailscale is set up: the admin page works from the iPhone on mobile data, from anywhere.
 
 | Thing | Value |
 |---|---|
@@ -12,10 +13,10 @@ Phase 1 is working on the NUC at home: photos uploaded from a tablet show on the
 | Hostname | `sni-screen` |
 | Login user | `sni-centre-screen` (password: the one you set at install, not written here) |
 | App folder | `~/sni-signage` |
-| Admin page | `http://<NUC IP address>:8080/admin` (find the IP with `hostname -I`) |
+| Admin page | `http://sni-screen:8080/admin` (iPhone with the Tailscale app switched on) |
 
 Things learned the hard way:
-- The tablet can't find the name `sni-screen` on the home WiFi, so use the IP address until Tailscale is set up.
+- Without Tailscale, the name `sni-screen` doesn't work on the home WiFi; use the IP address from `hostname -I` instead.
 - To paste in the terminal use **Ctrl+Shift+V**. Easiest way to copy commands: open the Claude chat in Firefox on the NUC.
 - The `|` key on a UK keyboard is Shift + the key left of Z.
 
@@ -27,10 +28,11 @@ Things learned the hard way:
 
 ## To do before moving it to SNI
 
-1. **Set up Tailscale** (remote access from anywhere, by name). See "Remote access" in the README.
-   Do this at home first, so the box is reachable as soon as it joins the SNI WiFi.
+1. ~~Set up Tailscale~~ Done 2 December 2026.
 2. **Check the BIOS setting** "After Power Failure: Power On", so switching the socket off and on restarts it.
 3. Check how the TV's own on/off timer works.
+4. Check the NUC's clock is UK time (screen hours depend on it): `timedatectl` should say `Europe/London`.
+   If not: `sudo timedatectl set-timezone Europe/London`.
 
 ## Moving checklist (at SNI)
 
@@ -54,10 +56,20 @@ Take: the NUC, its power supply, an HDMI cable, a USB keyboard and mouse.
 7. Set the TV's on/off timer (e.g. on 8:55, off 17:05) and turn the TV's own sleep/eco "auto power off" OFF, so it doesn't switch itself off during the day.
 8. Ask whoever runs the SNI WiFi whether devices on it can talk to each other. Some guest WiFi blocks this, which stops the IP address method but not Tailscale.
 
-## Next things to build (Phase 2)
+## Phase 2 (built 2 December 2026)
 
-- Schedule: e.g. weekdays 9:00 to 17:00, black screen outside those hours
-- Start and expiry dates per item (posters vanish after the event)
-- "Show this now" interrupt button, for X minutes or until cancelled
-- Show the admin address on the "No content yet" screen
-- Later: logins for other volunteers, web pages as content, a supporters slide
+- **Screen hours:** e.g. Mon to Fri 9:00 to 17:00, black screen outside those hours. Off until you switch it on in the admin page.
+- **From / Until dates** per item: posters appear and vanish by themselves.
+- **Show now:** any item for 15 minutes, 1 hour, 4 hours or until stopped. Works even outside screen hours. A yellow banner has a "Back to playlist" button.
+
+To install it on the NUC: Ctrl+Alt+T, then
+```
+cd ~/sni-signage && git pull && sudo reboot
+```
+
+## Ideas for later (Phase 3)
+
+- Logins for other volunteers
+- Web pages as content (e.g. Claude-made HTML animations)
+- A built-in "Our supporters" slide
+- Date, time or upcoming events on screen

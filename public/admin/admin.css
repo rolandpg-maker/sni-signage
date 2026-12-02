@@ -50,3 +50,51 @@ main { max-width: 720px; margin: 0 auto; padding: 16px; }
   .row { grid-template-columns: 1fr; }
   .thumb { width: 100%; }
 }
+
+/* ---------- Phase 2: hours, dates, show now ---------- */
+.small { font-size: .85rem; color: var(--muted); }
+.card {
+  margin-top: 28px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 4px 16px 16px;
+}
+.card .toggle { margin: 8px 0; }
+.days { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.days label {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 40px;
+  border: 1px solid var(--line); border-radius: 10px; cursor: pointer; user-select: none;
+}
+.days input { position: absolute; opacity: 0; pointer-events: none; }
+.days label:has(input:checked) { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+.times { display: flex; gap: 12px; flex-wrap: wrap; }
+.times label { display: inline-flex; align-items: center; gap: 8px; }
+input[type=time], input[type=date] {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 10px;
+  padding: 6px 8px; min-height: 40px; font: inherit; color: inherit;
+}
+#sched-fields.disabled { opacity: .45; pointer-events: none; }
+#sched-save { margin-right: 8px; }
+
+.dates { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: .875rem; color: var(--muted); }
+.dates label { display: inline-flex; align-items: center; gap: 6px; }
+.dates input { min-height: 36px; padding: 4px 6px; font-size: .875rem; }
+.state { color: var(--danger); font-weight: 600; }
+.state:empty { display: none; }
+
+.banner {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 12px 16px; background: #fff4d6; color: #4a3800; border-bottom: 1px solid #e8d48a;
+}
+@media (prefers-color-scheme: dark) {
+  .banner { background: #3a3014; color: #f5e3a8; border-color: #5a4a1c; }
+}
+
+dialog {
+  border: 1px solid var(--line); border-radius: 16px; padding: 20px; width: min(92vw, 400px);
+  background: var(--surface); color: var(--text);
+}
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+dialog h3 { margin: 0 0 6px; font-size: 1.1rem; overflow-wrap: anywhere; }
+dialog p { margin: 0 0 14px; font-size: .9rem; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.choices button { font-weight: 600; }
+.cancel { width: 100%; }

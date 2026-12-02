@@ -16,6 +16,14 @@
     <button id="logout">Log out</button>
   </header>
 
+  <div id="override-banner" class="banner" hidden>
+    <div>
+      <strong>Showing now:</strong> <span id="override-name"></span>
+      <div id="override-until" class="small"></div>
+    </div>
+    <button id="override-stop" class="primary">Back to playlist</button>
+  </div>
+
   <main>
     <section class="upload">
       <label class="upload-btn" for="files">
@@ -29,11 +37,40 @@
 
     <section>
       <h2>Playlist <span id="count" class="muted"></span></h2>
-      <p class="muted hint">Plays top to bottom, then loops. Videos play to the end. Untick "Show" to keep an item but take it off the screen.</p>
+      <p class="muted hint">Plays top to bottom, then loops. Videos play to the end. Untick "Show" to keep an item but take it off the screen. Add dates to show an item only between them.</p>
       <ol id="list" class="list"></ol>
       <p id="empty" class="muted" hidden>Nothing here yet. Add some images or videos above.</p>
     </section>
+
+    <section class="card" id="hours">
+      <h2>Screen hours</h2>
+      <label class="toggle"><input id="sched-on" type="checkbox"> Only show content during these hours</label>
+      <div id="sched-fields">
+        <div class="days" id="sched-days"></div>
+        <div class="times">
+          <label>From <input id="sched-start" type="time" required></label>
+          <label>To <input id="sched-end" type="time" required></label>
+        </div>
+      </div>
+      <p class="muted hint">Outside these hours the screen shows black. The TV's own timer can switch it off too.</p>
+      <button id="sched-save" class="primary">Save hours</button>
+      <span id="sched-msg" class="small" role="status"></span>
+    </section>
   </main>
+
+  <dialog id="now-dialog">
+    <form method="dialog">
+      <h3>Show "<span id="now-name"></span>" now</h3>
+      <p class="muted">It replaces the playlist straight away, even outside screen hours. For how long?</p>
+      <div class="choices">
+        <button value="15">15 minutes</button>
+        <button value="60">1 hour</button>
+        <button value="240">4 hours</button>
+        <button value="0">Until I stop it</button>
+      </div>
+      <button value="cancel" class="cancel">Cancel</button>
+    </form>
+  </dialog>
 
   <template id="row">
     <li class="row">
@@ -43,12 +80,18 @@
         <div class="meta">
           <span class="badge"></span>
           <label class="secs">Show for <input class="duration" type="number" min="2" max="600" inputmode="numeric"> sec</label>
+          <span class="state"></span>
           <span class="playing">● On screen now</span>
+        </div>
+        <div class="dates">
+          <label>From <input class="from" type="date"></label>
+          <label>Until <input class="until" type="date"></label>
         </div>
         <div class="actions">
           <label class="toggle"><input class="enabled" type="checkbox"> Show</label>
           <button class="up" aria-label="Move up">↑</button>
           <button class="down" aria-label="Move down">↓</button>
+          <button class="now">Show now</button>
           <button class="delete danger">Delete</button>
         </div>
       </div>

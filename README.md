@@ -5,7 +5,9 @@ Window screen software for the St Neots Initiative Centre. A small computer behi
 - **Admin page** (phone friendly): `http://sni-screen:8080/admin`
 - **Player** (what the TV shows): `http://localhost:8080/player` on the screen box
 
-## What it does (Phase 1)
+## What it does
+
+Phase 1:
 
 - Upload images (JPG, PNG, GIF, WebP) and videos (MP4, WebM) from your phone
 - One playlist: reorder, rename, set seconds per image, show/hide, delete
@@ -13,7 +15,11 @@ Window screen software for the St Neots Initiative Centre. A small computer behi
 - "Screen online / showing X" status, so you can check it from anywhere
 - Starts on its own at power-on, keeps playing if the WiFi drops
 
-Coming next: schedules (e.g. weekdays 9 to 5), start and expiry dates, "show this now" interrupts, volunteer logins.
+Phase 2:
+
+- Screen hours (e.g. weekdays 9 to 5), black screen outside them
+- From / Until dates per item, so posters appear and expire by themselves
+- "Show now" interrupt for 15 minutes, 1 hour, 4 hours or until stopped
 
 ## Making content
 
