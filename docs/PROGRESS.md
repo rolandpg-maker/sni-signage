@@ -1,17 +1,22 @@
 # Progress and to-do list
 
-Last updated: 2 December 2026
+Last updated: 4 December 2026
 
 ## Where we are
 
-Phase 1 is working on the NUC at home: photos uploaded from a phone show on the screen.
-Tailscale is set up: the admin page works from the iPhone on mobile data, from anywhere.
+**4 December 2026: the NUC died** (no power at all, even with another power supply).
+Moving to a **Raspberry Pi** instead. The installer now supports Raspberry Pi OS.
+Content uploaded to the NUC was lost with it and needs uploading again.
+In the Tailscale admin console, remove the old `sni-screen` machine before adding the Pi, so the Pi gets the same name.
+
+Phases 1 and 2 had been working on the NUC: content uploaded from the iPhone, MP4 animations, show now, screen hours.
+Tailscale is set up on the iPhone: the admin page works on mobile data, from anywhere.
 
 | Thing | Value |
 |---|---|
-| Screen box | Intel NUC DC3217IYE, 8 GB RAM, Debian 13 |
+| Screen box | Raspberry Pi (model to confirm). Previously Intel NUC DC3217IYE, now dead |
 | Hostname | `sni-screen` |
-| Login user | `sni-centre-screen` (password: the one you set at install, not written here) |
+| Login user | Set in Raspberry Pi Imager (password not written here) |
 | App folder | `~/sni-signage` |
 | Admin page | `http://sni-screen:8080/admin` (iPhone with the Tailscale app switched on) |
 

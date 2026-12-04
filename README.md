@@ -31,7 +31,24 @@ Phase 2:
 
 ## Setting up the screen box
 
-Tested target: Intel NUC with Debian 13 and the Xfce desktop, user `signage`, hostname `sni-screen`.
+Works on a **Raspberry Pi** with Raspberry Pi OS (with desktop), or a **PC** with Debian 13. Hostname `sni-screen`.
+
+### Raspberry Pi: preparing the SD card
+
+Use **Raspberry Pi Imager** (free, raspberrypi.com/software) on another computer:
+
+1. **Device:** your Pi model. **OS:** Raspberry Pi OS (64-bit), the version *with desktop*. **Storage:** the microSD card (16 GB or more).
+2. When asked to customise the settings, say **Edit settings** / yes, and set:
+   - Hostname `sni-screen`
+   - A username and password (write them down)
+   - Your WiFi name and password, WiFi country **GB**
+   - Time zone **Europe/London**, keyboard **gb**
+   - Services: **enable SSH** with password login
+3. Write the card, put it in the Pi, connect the TV and power. First start-up takes a few minutes.
+
+Use the Pi's proper power supply: weak phone chargers make Pis crash at random.
+
+### Installing the app (Pi or PC)
 
 1. Open a terminal on the box (or SSH in) and get the code:
    ```
