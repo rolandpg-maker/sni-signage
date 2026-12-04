@@ -5,7 +5,7 @@ Last updated: 4 December 2026
 ## Where we are
 
 **4 December 2026: the NUC died** (no power at all, even with another power supply).
-Moving to a **Raspberry Pi** instead. The installer now supports Raspberry Pi OS.
+Replaced with a **Raspberry Pi 4**, set up the same day with Raspberry Pi OS. MP4 animations play smoothly on it.
 Content uploaded to the NUC was lost with it and needs uploading again.
 In the Tailscale admin console, remove the old `sni-screen` machine before adding the Pi, so the Pi gets the same name.
 
@@ -14,7 +14,7 @@ Tailscale is set up on the iPhone: the admin page works on mobile data, from any
 
 | Thing | Value |
 |---|---|
-| Screen box | Raspberry Pi (model to confirm). Previously Intel NUC DC3217IYE, now dead |
+| Screen box | Raspberry Pi 4, Raspberry Pi OS (64-bit, desktop). Previously Intel NUC DC3217IYE, now dead |
 | Hostname | `sni-screen` |
 | Login user | Set in Raspberry Pi Imager (password not written here) |
 | App folder | `~/sni-signage` |
@@ -27,14 +27,15 @@ Things learned the hard way:
 
 ## Switching off and on
 
-- **Off:** press **Ctrl+Alt+T** to open a terminal, type `sudo poweroff`, Enter, then your password.
-- **On:** press the NUC's power button. It starts the player by itself.
-- If it ever freezes: hold the power button for 5 seconds, then switch it on again.
+- **Off:** press **Ctrl+Alt+T** to open a terminal (or SSH in), type `sudo poweroff`, wait for the green light to stop flashing, then unplug.
+- **On:** the Pi has no power button. It starts whenever it gets power, and opens the player by itself.
+- If it ever freezes: switch off at the wall, wait 10 seconds, switch on.
+- The NUC's BIOS "power on after power failure" step is no longer needed.
 
 ## To do before moving it to SNI
 
 1. ~~Set up Tailscale~~ Done 2 December 2026.
-2. **Check the BIOS setting** "After Power Failure: Power On", so switching the socket off and on restarts it.
+2. ~~Check the BIOS setting~~ Not needed on the Pi.
 3. Check how the TV's own on/off timer works.
 4. ~~Check the NUC's clock is UK time~~ Done, it's Europe/London. Notes kept for reference: (screen hours depend on it): `timedatectl` should say `Europe/London`.
    If not: `sudo timedatectl set-timezone Europe/London`.
@@ -83,6 +84,8 @@ Things to decide when we start:
 Content so far: MP4 animations added and playing well on the TV (2 December 2026).
 
 ## Other ideas for later
+
+- The Pi can switch the TV on and off over HDMI (CEC), so screen hours could control the TV itself
 
 - Logins for other volunteers
 - Claude-made HTML animations as content
