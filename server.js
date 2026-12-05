@@ -33,8 +33,9 @@ const upload = multer({
   limits: { fileSize: 1024 * 1024 * 1024 }, // 1 GB per file
   fileFilter: (req, file, cb) => {
     if (ALLOWED[file.mimetype]) return cb(null, true);
-    const hint = file.mimetype === 'video/quicktime'
-      ? ' (.mov files: please export as MP4 first)' : '';
+    const hint = file.mimetype === 'video/quicktime' ? ' (.mov files: please export as MP4 first)'
+      : /heic|heif/.test(file.mimetype) ? ' (iPhone photo: use the main "Add images or videos" button, which converts it)'
+      : '';
     cb(new UserError(`"${file.originalname}" is not a supported type${hint}. Use JPG, PNG, GIF, WebP, MP4 or WebM.`));
   },
 });

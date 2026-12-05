@@ -206,7 +206,7 @@ $('#sched-save').addEventListener('click', async () => {
 });
 
 // ---------- Upload (XHR so we can show progress on slow WiFi) ----------
-$('#files').addEventListener('change', e => {
+function onFilesChosen(e) {
   const files = [...e.target.files];
   e.target.value = '';
   if (!files.length) return;
@@ -230,7 +230,11 @@ $('#files').addEventListener('change', e => {
   };
   xhr.onerror = () => { bar.hidden = true; msg.className = 'error'; msg.textContent = 'Upload failed. Check your connection.'; };
   xhr.send(form);
-});
+}
+// Two pickers: the media one (photo gallery on phones) and a plain one that
+// opens the full file browser (Android's photo picker hides Files/Drive).
+$('#files').addEventListener('change', onFilesChosen);
+$('#files-any').addEventListener('change', onFilesChosen);
 
 $('#logout').addEventListener('click', async () => {
   await fetch('/api/logout', { method: 'POST' });

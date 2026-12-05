@@ -98,3 +98,6 @@ dialog p { margin: 0 0 14px; font-size: .9rem; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
 .choices button { font-weight: 600; }
 .cancel { width: 100%; }
+
+.browse-link { display: block; text-align: center; margin-top: 10px; font-size: .9rem; color: var(--muted); cursor: pointer; padding: 6px; }
+.browse-link u { color: var(--accent); }
