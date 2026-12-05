@@ -32,6 +32,14 @@ Things learned the hard way:
 - If it ever freezes: switch off at the wall, wait 10 seconds, switch on.
 - The NUC's BIOS "power on after power failure" step is no longer needed.
 
+## Pending
+
+- **Update not yet installed on the Pi** (5 December 2026): the "Browse all files" upload link for Android phones.
+  The git pull at SNI didn't go through. Next time at the Pi (or over SSH):
+  `cd ~/sni-signage && git pull && sudo systemctl restart sni-signage`
+  It worked if the admin page shows "Can't find your file? Browse all files" under the upload button.
+  Until then, upload from the iPhone.
+
 ## To do before moving it to SNI
 
 1. ~~Set up Tailscale~~ Done 2 December 2026.
