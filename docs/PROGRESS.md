@@ -35,13 +35,14 @@ Things learned the hard way:
 - If it ever freezes: switch off at the wall, wait 10 seconds, switch on.
 - The NUC's BIOS "power on after power failure" step is no longer needed.
 
-## Pending
+## Updating the screen remotely (set up 5 December 2026)
 
-- **Update not yet installed on the Pi** (5 December 2026): the "Browse all files" upload link for Android phones.
-  The git pull at SNI didn't go through. Next time at the Pi (or over SSH):
-  `cd ~/sni-signage && git pull && sudo systemctl restart sni-signage`
-  It worked if the admin page shows "Can't find your file? Browse all files" under the upload button.
-  Until then, upload from the iPhone.
+From the iPhone, with Tailscale on: open **Termius**, tap the `sni-screen` host, then paste
+```
+cd ~/sni-signage && git pull && sudo systemctl restart sni-signage
+```
+and enter the Pi password if asked. Success looks like `Updating ... Fast-forward` then the `$` prompt with no error.
+If an update changes the player (the TV side), use `sudo reboot` instead of the restart.
 
 ## To do before moving it to SNI
 
