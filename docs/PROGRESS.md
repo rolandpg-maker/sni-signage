@@ -1,8 +1,11 @@
 # Progress and to-do list
 
-Last updated: 4 December 2026
+Last updated: 5 December 2026
 
 ## Where we are
+
+**5 December 2026: installed in the SNI Centre window and working.** Passers-by are stopping to look.
+The Pi switched the Sony TV on by itself over HDMI (CEC / Bravia Sync), so TV control from screen hours looks possible.
 
 **4 December 2026: the NUC died** (no power at all, even with another power supply).
 Replaced with a **Raspberry Pi 4**, set up the same day with Raspberry Pi OS. MP4 animations play smoothly on it.
