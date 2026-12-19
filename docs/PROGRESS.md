@@ -4,6 +4,12 @@ Last updated: 5 December 2026
 
 ## Where we are
 
+**19 December 2026: TV replaced.** The Sony developed a screen fault; now an **LG OLED** (webOS).
+Settings made on the LG: clock set, Power On / Off Timer (input = the Pi's HDMI, volume 0),
+Auto Power Off and 2-hour auto off turned off, SIMPLINK (HDMI-CEC) and Auto Power Sync on.
+OLED care: don't cut its power at the wall overnight (it runs screen care in standby), and avoid
+anything static in the same spot for hours (burn-in). Waiting to see if it wakes reliably each morning.
+
 **5 December 2026: installed in the SNI Centre window and working.** Passers-by are stopping to look.
 The Pi switched the Sony TV on by itself over HDMI (CEC / Bravia Sync), so TV control from screen hours looks possible.
 
