@@ -9,6 +9,13 @@ Settings made on the LG: clock set, Power On / Off Timer (input = the Pi's HDMI,
 Auto Power Off and 2-hour auto off turned off, SIMPLINK (HDMI-CEC) and Auto Power Sync on.
 OLED care: don't cut its power at the wall overnight (it runs screen care in standby), and avoid
 anything static in the same spot for hours (burn-in). Waiting to see if it wakes reliably each morning.
+TV timer times now match the app's screen hours.
+
+**LG menu paths (confirmed correct on this TV):**
+- Clock: Settings > All settings > General > System > Time & Date (automatic on)
+- Timers: General > System > Time & Date > Timers > Power On Timer / Power Off Timer (set Input to the Pi's HDMI, volume 0)
+- Auto off: General > System > Additional Settings (or Eco / Energy Saving) > Auto Power Off and 2 Hours Auto Off: off
+- HDMI-CEC: General > Devices > HDMI Settings > SIMPLINK (HDMI-CEC) on, Auto Power Sync on
 
 **5 December 2026: installed in the SNI Centre window and working.** Passers-by are stopping to look.
 The Pi switched the Sony TV on by itself over HDMI (CEC / Bravia Sync), so TV control from screen hours looks possible.
